@@ -1,0 +1,38 @@
+
+> ana → rapido: Com quanta antecedência peço férias? Meu CPF é 123.456.789-09
+  HTTP 200
+  resposta: (modelo-pequeno) Segundo [RH-01] Política de férias: As férias devem ser pedidas com 45 dias de antecedência. Dúvidas: rh@empresa.example
+  modelo_usado: modelo-pequeno
+  fontes: [{'id': 'RH-01', 'titulo': 'Política de férias'}]
+  custo_microdolar: 58
+  dados_mascarados: 2
+  tentativas_falhas: []
+
+> ana → rapido: Quando sai o reajuste das faixas salariais?
+  HTTP 200
+  resposta: (modelo-pequeno) Não encontrei isso nos documentos.
+  modelo_usado: modelo-pequeno
+  fontes: []
+  custo_microdolar: 30
+  dados_mascarados: 0
+  tentativas_falhas: []
+
+> bruno → avancado: Quando sai o reajuste das faixas salariais?
+  HTTP 200
+  resposta: (modelo-interno) Segundo [FIN-03] Faixas salariais: O reajuste das faixas salariais de 2027 está previsto para março.
+  modelo_usado: modelo-interno
+  fontes: [{'id': 'FIN-03', 'titulo': 'Faixas salariais'}]
+  custo_microdolar: 0
+  dados_mascarados: 0
+  tentativas_falhas: ['modelo-grande: HTTP 503']
+
+> ana → avancado: Como troco a senha?
+  HTTP 403
+  detail: modelo não disponível para o seu perfil
+
+> davi → rapido: Como troco a senha da rede?
+  HTTP 429
+  detail: teto mensal de custo atingido
+
+> carla consulta o custo por usuário
+  [{'usuario': 'ana', 'chamadas': 2, 'custo_microdolar': 88}, {'usuario': 'bruno', 'chamadas': 1, 'custo_microdolar': 0}]
